@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FurEver Care - Sign Up</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sign Up Form -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                </div>
+                <div class="logo-text">
+                    <div>FurEver</div>
+                    <div>Care</div>
+                </div>
+            </div>
+            <div class="subtitle">Create New Account</div>
+        </div>
+        
+        <div class="login-container">
+            <div id="registrationErrors" style="display: none;" class="error-message">
+                <strong>Invalid credentials</strong>
+            </div>
+            <form method="POST" action="register.php">
+                <div class="form-group">
+                    <label class="form-label">Name</label>
+                    <input type="text" name="name" id="name" class="form-input" placeholder="Enter your name" maxlength="50" required>
+                    <div class="validation-message" id="nameError" style="display: none; color: #dc3545; font-size: 12px; margin-top: 5px;"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" id="email" class="form-input" placeholder="Enter your email" maxlength="50" required>
+                    <div class="validation-message" id="emailError" style="display: none; color: #dc3545; font-size: 12px; margin-top: 5px;"></div>
+                </div>
+                
+                <div class="form-group password-wrapper">
+                    <label class="form-label">Password</label>
+                    <div class="password-container">
+                        <input id="password" type="password" name="password" class="form-input has-toggle" placeholder="Create a password" maxlength="20" required>
+                        <button type="button" id="togglePassword" class="password-toggle" aria-label="Show password" aria-pressed="false">
+                            👁 Show
+                        </button>
+                    </div>
+                    <div style="font-size: 12px; color: #7a9a7a; margin-top: 5px;">
+                        Password must be 8-20 characters with uppercase, number, and special character
+                    </div>
+                </div>
+                
+                <div class="form-group password-wrapper">
+                    <label class="form-label">Confirm Password</label>
+                    <div class="password-container">
+                        <input id="confirmPassword" type="password" name="confirm_password" class="form-input has-toggle" placeholder="Confirm your password" maxlength="20" required>
+                        <button type="button" id="toggleConfirmPassword" class="password-toggle" aria-label="Show password" aria-pressed="false">
+                            👁 Show
+                        </button>
+                    </div>
+                    <div class="validation-message" id="confirmPasswordError" style="display: none; color: #dc3545; font-size: 12px; margin-top: 5px;"></div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    Create Account
+                </button>
+            </form>
+            
+            <div style="margin-top: 30px; text-align: center; color: #7a9a7a; font-size: 14px;">
+                Already have an account? <a href="index.php" style="color: #2d4a3e; text-decoration: none; font-weight: 600;">Login here</a>
+            </div>
+        </div>
+    </div>
+
+        <script>
+        (function() {
+            var input = document.getElementById('password');
+            var btn = document.getElementById('togglePassword');
+            var confirmInput = document.getElementById('confirmPassword');
+            var confirmBtn = document.getElementById('toggleConfirmPassword');
+            var form = document.querySelector('form');
+            var nameInput = document.getElementById('name');
+            var emailInput = document.getElementById('email');
+            
+            // Check for registration errors from session
+            function checkForRegistrationErrors() {
+                var xhr = new XMLHttpRequest();
+                xhr.open('GET', '../get_registration_errors.php', true);
+                xhr.onreadystatechange = function() {
+                    if (xhr.readyState === 4 && xhr.status === 200) {
+                        var response = JSON.parse(xhr.responseText);
+                        if (response.errors && response.errors.length > 0) {
+                            var errorContainer = document.getElementById('registrationErrors');
+                            errorContainer.style.display = 'block';
+                        }
+                    }
+                };
+                xhr.send();
+            }
+            
+            // Check for errors when page loads
+            checkForRegistrationErrors();
+            
+            // Password toggle for main password field
+            if (input && btn) {
+                btn.addEventListener('click', function() {
+                    var isHidden = input.getAttribute('type') === 'password';
+                    input.setAttribute('type', isHidden ? 'text' : 'password');
+                    btn.setAttribute('aria-pressed', String(isHidden));
+                    btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+                    btn.textContent = isHidden ? '🙈 Hide' : '👁 Show';
+                });
+            }
+            
+            // Password toggle for confirm password field
+            if (confirmInput && confirmBtn) {
+                confirmBtn.addEventListener('click', function() {
+                    var isHidden = confirmInput.getAttribute('type') === 'password';
+                    confirmInput.setAttribute('type', isHidden ? 'text' : 'password');
+                    confirmBtn.setAttribute('aria-pressed', String(isHidden));
+                    confirmBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+                    confirmBtn.textContent = isHidden ? '🙈 Hide' : '👁 Show';
+                });
+            }
+            
+            // Validation functions
+            function showError(elementId, message) {
+                var errorElement = document.getElementById(elementId);
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+            }
+            
+            function hideError(elementId) {
+                var errorElement = document.getElementById(elementId);
+                errorElement.style.display = 'none';
+            }
+            
+            function validateName() {
+                var name = nameInput.value.trim();
+                if (name === '') {
+                    showError('nameError', 'Please enter your name');
+                    return false;
+                }
+                if (name.length > 50) {
+                    showError('nameError', 'Name cannot exceed 50 characters');
+                    return false;
+                }
+                hideError('nameError');
+                return true;
+            }
+            
+                         function validateEmail() {
+                 var email = emailInput.value.trim();
+                 if (email === '') {
+                     showError('emailError', 'Please enter your email address');
+                     return false;
+                 }
+                 if (email.length > 50) {
+                     showError('emailError', 'Email cannot exceed 50 characters');
+                     return false;
+                 }
+                 var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                 if (!emailRegex.test(email)) {
+                     showError('emailError', 'Please enter a valid email address');
+                     return false;
+                 }
+                 
+                 // Check if email already exists (only if email format is valid)
+                 if (emailRegex.test(email)) {
+                     checkEmailExists(email);
+                 }
+                 
+                 hideError('emailError');
+                 return true;
+             }
+             
+             function checkEmailExists(email) {
+                 var xhr = new XMLHttpRequest();
+                 xhr.open('POST', '../check_email.php', true);
+                 xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+                 xhr.onreadystatechange = function() {
+                     if (xhr.readyState === 4 && xhr.status === 200) {
+                         var response = JSON.parse(xhr.responseText);
+                         if (response.exists) {
+                             showError('emailError', 'Email already exists. Please use a different email or login.');
+                         }
+                     }
+                 };
+                 xhr.send('email=' + encodeURIComponent(email));
+             }
+            
+                         function validatePassword() {
+                 var password = input.value;
+                 if (password === '') {
+                     showError('passwordError', 'Please enter your password');
+                     return false;
+                 }
+                 if (password.length < 8) {
+                     showError('passwordError', 'Password must be at least 8 characters long');
+                     return false;
+                 }
+                 if (password.length > 20) {
+                     showError('passwordError', 'Password cannot exceed 20 characters');
+                     return false;
+                 }
+                 var hasUpperCase = /[A-Z]/.test(password);
+                 var hasNumber = /[0-9]/.test(password);
+                 var hasSpecialChar = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password);
+                 
+                 if (!hasUpperCase || !hasNumber || !hasSpecialChar) {
+                     showError('passwordError', 'Password must contain uppercase, number, and special character');
+                     return false;
+                 }
+                 hideError('passwordError');
+                 return true;
+             }
+            
+            function validateConfirmPassword() {
+                var password = input.value;
+                var confirmPassword = confirmInput.value;
+                
+                if (confirmPassword === '') {
+                    showError('confirmPasswordError', 'Please confirm your password');
+                    return false;
+                }
+                
+                if (password !== confirmPassword) {
+                    showError('confirmPasswordError', 'Passwords do not match');
+                    return false;
+                }
+                
+                hideError('confirmPasswordError');
+                return true;
+            }
+            
+                         // Real-time validation
+             nameInput.addEventListener('blur', validateName);
+             emailInput.addEventListener('blur', function() {
+                 validateEmail();
+                 // Check email existence when user leaves the field
+                 var email = emailInput.value.trim();
+                 var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                 if (emailRegex.test(email)) {
+                     checkEmailExists(email);
+                 }
+             });
+             input.addEventListener('blur', validatePassword);
+             confirmInput.addEventListener('blur', validateConfirmPassword);
+            
+                         // Clear errors on input
+             nameInput.addEventListener('input', function() {
+                 if (this.value.trim() !== '') hideError('nameError');
+             });
+             
+             emailInput.addEventListener('input', function() {
+                 if (this.value.trim() !== '') hideError('emailError');
+             });
+            
+            input.addEventListener('input', function() {
+                if (this.value !== '') hideError('passwordError');
+                // Also validate confirm password when main password changes
+                if (confirmInput.value !== '') validateConfirmPassword();
+            });
+            
+            confirmInput.addEventListener('input', function() {
+                if (this.value !== '') hideError('confirmPasswordError');
+            });
+            
+            // Form submission validation
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    var isNameValid = validateName();
+                    var isEmailValid = validateEmail();
+                    var isPasswordValid = validatePassword();
+                    var isConfirmPasswordValid = validateConfirmPassword();
+                    
+                    if (!isNameValid || !isEmailValid || !isPasswordValid || !isConfirmPasswordValid) {
+                        e.preventDefault();
+                        return false;
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

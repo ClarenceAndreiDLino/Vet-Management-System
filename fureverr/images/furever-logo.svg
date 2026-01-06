@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="48" viewBox="0 0 540 144" role="img" aria-label="Furever Care logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2e5f3e"/>
+      <stop offset="100%" stop-color="#1f4d32"/>
+    </linearGradient>
+  </defs>
+  <rect width="540" height="144" rx="24" fill="#ffffff"/>
+  <g transform="translate(16,16)">
+    <circle cx="56" cy="56" r="40" fill="url(#g)"/>
+    <g transform="translate(32,26)" fill="#b7dfb2">
+      <circle cx="12" cy="8" r="8"/>
+      <circle cx="28" cy="10" r="8"/>
+      <circle cx="20" cy="22" r="8"/>
+      <circle cx="6" cy="22" r="8"/>
+    </g>
+    <path d="M48 66c6-10 22-10 28 0-6 10-22 10-28 0z" fill="#b7dfb2"/>
+  </g>
+  <g transform="translate(128,36)" fill="#1f3626">
+    <text x="0" y="44" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="44">Furever</text>
+    <text x="0" y="84" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="28" fill="#2d4a3e">Care</text>
+  </g>
+</svg>
+
+
